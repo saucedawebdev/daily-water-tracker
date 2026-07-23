@@ -1,52 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8"
-        <meta name="wiewport" content="width-device-width, initial-scale-1.0">
-        <title>Daily Water Tracker</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <header>
-            <h1>Daily Water Tracker</h1>
-            <ul>
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#tracker">Tracker</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Dashboard Detective — Case 001: The Vanishing Revenue. A text-based data analysis detective game.">
+  <meta name="theme-color" content="#0a1628">
+  <title>Dashboard Detective — Case 001: The Vanishing Revenue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <div id="app" class="app" role="application" aria-label="Dashboard Detective game">
+    <!-- Startup sequence -->
+    <section id="screen-intro" class="screen screen-intro" aria-label="Terminal startup sequence" hidden>
+      <div class="intro-panel">
+        <div class="status-lights" aria-hidden="true">
+          <span class="light light-red"></span>
+          <span class="light light-amber"></span>
+          <span class="light light-green"></span>
+        </div>
+        <p class="intro-label">SECURE BOOT</p>
+        <div id="intro-lines" class="intro-lines" aria-live="polite"></div>
+        <div class="intro-cursor" aria-hidden="true"><span class="cursor-blink">█</span></div>
+        <button type="button" id="btn-skip-intro" class="btn btn-ghost btn-skip">Skip Intro</button>
+      </div>
+    </section>
+
+    <!-- Title screen -->
+    <section id="screen-title" class="screen screen-title" aria-label="Title screen" hidden>
+      <header class="title-header">
+        <p class="agency-tag">DASHBOARD DETECTIVE AGENCY</p>
+        <h1 class="game-title">Dashboard Detective</h1>
+        <p class="case-subtitle">Case 001: The Vanishing Revenue</p>
+        <p class="title-tagline">Investigate the data. Follow the evidence. Solve the case.</p>
+      </header>
+      <nav class="title-menu" aria-label="Main menu">
+        <button type="button" id="btn-new-game" class="btn btn-primary">New Investigation</button>
+        <button type="button" id="btn-continue" class="btn btn-secondary" hidden>Continue Investigation</button>
+        <button type="button" id="btn-reset" class="btn btn-ghost">Reset Progress</button>
+        <button type="button" id="btn-sound-toggle" class="btn btn-ghost btn-sound" aria-pressed="true">
+          Sound: On
+        </button>
+      </nav>
+      <p class="title-footer">SECURE ANALYTICS TERMINAL · v1.0</p>
+    </section>
+
+    <!-- Case briefing -->
+    <section id="screen-briefing" class="screen screen-briefing" aria-label="Case briefing" hidden>
+      <article class="dossier">
+        <header class="dossier-header">
+          <span class="file-stamp">CLASSIFIED</span>
+          <h2>Case Briefing</h2>
+          <p class="dossier-meta">CASE 001 · NORTHSTAR OUTFITTERS</p>
         </header>
-        <section class="hero" id="hero">
-            <h2>Welcome to the Daily Water Tracker</h2>
-            <p>Track your daily water intake and stay hydrated.</p>
-        </section>
-        <section id="about">
-            <h2>About the Daily Water Tracker</h2>
-            <p>The Daily Water Tracker is a simple tool to help you track your daily water intake. It's a great way to stay hydrated and improve your health.</p>
-        </section>
-        <section id="tracker">
-            <h2>Track your daily water intake</h2>
-            <p id="glasses-drank"> Glasses Drank Today: 0</p>
-            <button id="add-glass">+1 Glass</button>
-            <button id="subtract-glass">-1 Glass</button>
-            <button id="reset-glasses">Reset</button>
-            <p id="keep-hydrating"></p>
-        </section>
-        <section id="contact">
-            <h2>Contact Us</h2>
-            <form action="submit">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required>
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required></textarea>
-            </form>
-            <button type="submit">Submit</button>
-        </section>
-        <footer>
-            <p>&copy; 2026 Daily Water Tracker. All rights reserved.</p>
-        </footer>
-        <script src="script.js"></script>
-    </body>
+        <div id="briefing-text" class="typewriter-target dossier-body" aria-live="polite"></div>
+        <div class="dossier-actions">
+          <button type="button" id="btn-briefing-skip" class="btn btn-ghost">Skip Text</button>
+          <button type="button" id="btn-enter-desk" class="btn btn-primary" hidden>Enter Investigation Desk</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Investigation Desk (hub + nested report views) -->
+    <section id="screen-desk" class="screen screen-desk" aria-label="Investigation desk" hidden>
+      <header class="desk-header sticky-header">
+        <div class="desk-brand">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <p class="desk-case-id">CASE 001</p>
+            <h2 class="desk-title">Investigation Desk</h2>
+          </div>
+        </div>
+        <div class="desk-toolbar">
+          <button type="button" id="btn-desk-menu" class="btn btn-icon" aria-label="Return to title menu" title="Menu">☰</button>
+          <button type="button" id="btn-desk-sound" class="btn btn-icon" aria-label="Toggle sound" aria-pressed="true" title="Sound">🔊</button>
+        </div>
+      </header>
+
+      <div id="desk-hub" class="desk-hub">
+        <div class="status-grid">
+          <div class="status-block">
+            <h3>Case Status</h3>
+            <p id="case-status-text">Open — Investigation Active</p>
+          </div>
+          <div class="status-block">
+            <h3>Current Objective</h3>
+            <p id="objective-text">Determine why profit fell and identify the responsible department.</p>
+          </div>
+          <div class="status-block">
+            <h3>Evidence Collected</h3>
+            <p id="evidence-count-text">0 / 6</p>
+          </div>
+          <div class="status-block">
+            <h3>Investigation Progress</h3>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="progress-label" class="progress-label">0%</p>
+          </div>
+        </div>
+
+        <nav class="section-nav" aria-label="Investigation sections">
+          <button type="button" class="btn btn-nav" data-section="executive">1. Executive Report</button>
+          <button type="button" class="btn btn-nav" data-section="sales">2. Sales Records</button>
+          <button type="button" class="btn btn-nav" data-section="marketing">3. Marketing Report</button>
+          <button type="button" class="btn btn-nav" data-section="inventory">4. Inventory Report</button>
+          <button type="button" class="btn btn-nav" data-section="shipping">5. Shipping Report</button>
+          <button type="button" class="btn btn-nav" data-section="interview">6. Employee Interview</button>
+          <button type="button" class="btn btn-nav" data-section="evidence">7. Evidence Board</button>
+          <button type="button" class="btn btn-nav btn-nav-accent" data-section="deduction">8. Final Deduction</button>
+        </nav>
+
+        <div class="notes-panel">
+          <h3>Detective Notes</h3>
+          <label class="sr-only" for="detective-notes">Private investigation notes</label>
+          <textarea id="detective-notes" class="notes-input" rows="5" placeholder="Record your observations here…" maxlength="4000"></textarea>
+          <p id="notes-status" class="notes-status" aria-live="polite">Notes saved.</p>
+        </div>
+      </div>
+
+      <!-- Dynamic report content mounts here -->
+      <div id="desk-report" class="desk-report" hidden>
+        <div class="report-toolbar sticky-header">
+          <button type="button" id="btn-back-desk" class="btn btn-secondary">← Desk</button>
+          <h2 id="report-title" class="report-title">Report</h2>
+        </div>
+        <div id="report-content" class="report-content"></div>
+      </div>
+    </section>
+
+    <!-- Outcome / debrief -->
+    <section id="screen-outcome" class="screen screen-outcome" aria-label="Case outcome" hidden>
+      <article class="outcome-panel">
+        <header class="outcome-header">
+          <p id="outcome-stamp" class="file-stamp">CASE CLOSED</p>
+          <h2 id="outcome-title">Outcome</h2>
+          <p id="outcome-rank" class="outcome-rank"></p>
+        </header>
+        <div id="outcome-body" class="outcome-body"></div>
+        <div id="debrief" class="debrief"></div>
+        <div class="outcome-actions">
+          <button type="button" id="btn-return-investigation" class="btn btn-secondary" hidden>Return to Investigation</button>
+          <button type="button" id="btn-replay" class="btn btn-primary">Replay Case</button>
+          <button type="button" id="btn-outcome-menu" class="btn btn-ghost">Title Screen</button>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- Custom dialog overlay -->
+  <div id="dialog-overlay" class="dialog-overlay" hidden role="presentation">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+      <h2 id="dialog-title" class="dialog-title">Confirm</h2>
+      <p id="dialog-message" class="dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="button" id="dialog-cancel" class="btn btn-ghost">Cancel</button>
+        <button type="button" id="dialog-confirm" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
 </html>
